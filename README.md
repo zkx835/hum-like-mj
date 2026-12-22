@@ -1,12 +1,18 @@
 # Hum Like MJ · 哼唱编曲台
 
+**[▶ 打开编曲台 · Open studio ↗](https://zkx835.github.io/hum-like-mj/)**
+
+打开「工程文件 → 打开示例编曲」即可试听，无需麦克风。录音时请允许浏览器访问麦克风。
+
+Try the example under 工程文件 without microphone access. Recording needs microphone permission.
+
 Turn a hummed melody into a layered arrangement and export a WAV in the browser.
 
 想到旋律时，先哼出来。录一条主旋律，给它换音色，再叠上低音和节奏。录音与工程留在浏览器里，试用示例无需麦克风。
 
 ![Hum Like MJ · 哼唱编曲台 · local preview](docs/preview.png)
 
-## 快速体验 / Quick start
+## 本地运行 / Run locally
 
 Python 3 · Chrome / Edge · Web Audio · IndexedDB
 
