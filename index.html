@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#163d36">
+  <title>Hum Like MJ · 哼唱编曲台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Hum Like MJ</div>
+  <span class="local"><i></i> 本地工作室</span>
+  <button id="projects" class="navbtn">工程文件 <span>⌄</span></button>
+  <div id="menu" hidden><button id="newProject">新建空白编曲</button><button id="backup">保存工程文件</button><button id="restore">打开工程文件</button><button id="demo">打开示例编曲</button></div>
+</div></header>
+<main class="wrap">
+  <div class="titleRow"><div><h1>哼唱编曲台</h1><p>选好乐器，哼出旋律，再把每一段拼成你的作品。</p></div><button id="export" class="light"><span aria-hidden="true">⇩</span> 导出 WAV</button></div>
+  <section class="recorder" aria-label="录音台">
+    <div class="recordMain"><div class="recLabel"><i></i> 录音台 <span>/ RECORDER</span></div><h2 id="recTitle">录一段哼唱</h2>
+      <div class="recControls"><button id="record" class="recordBtn"><span class="redDot"></span><span id="recText">开始录音</span></button><button id="importAudio" class="darkbtn">导入音频</button></div>
+    </div>
+    <div class="scopeBox"><div class="scopeInfo"><span>输入电平</span><strong id="levelText">待机</strong></div><canvas id="scope" width="650" height="90" aria-label="输入波形"></canvas><div class="scale"><span>−60</span><span>−36</span><span>−12</span><span>0 dB</span></div></div>
+  </section>
+  <p class="feedback" id="status" role="status" aria-live="polite"></p>
+  <section class="editor" aria-label="多轨时间线">
+    <div class="editorTop"><div><div class="kicker">ARRANGEMENT</div><h2 id="projectName"></h2></div><button id="addTrack" class="light">＋ 添加音轨</button></div>
+    <div class="transport"><button id="play" class="play"><span>▶</span> 播放</button><button id="rewind" aria-label="回到开头" title="回到开头">Ⅰ◀</button><div class="clock"><strong id="time">00:00.0</strong><span> / </span><span id="total">00:00</span></div><label class="listen"><input type="checkbox" id="listen" checked> 录音时播放伴奏</label></div>
+    <div class="timelineScroll" id="scroll"><div class="timeline" id="timeline"></div></div>
+    <div class="inspector" id="inspector"></div>
+  </section>
+  <footer><span id="stats"></span><details><summary>钢琴、吉他与贝斯采样</summary><a href="https://github.com/nbrosowsky/tonejs-instruments">tonejs-instruments · N. Brosowsky</a>（钢琴 VSO2，木吉他 Iowa，电贝斯 Karoryfer），按 <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> 使用，已裁剪、转单声道、重采样并调整音量。</details><span id="saveState">浏览器本地保存</span></footer>
+</main>
+<dialog id="dialog"><form method="dialog"><h2 id="dlgTitle"></h2><p id="dlgText"></p><div class="dlgBtns"><button value="cancel">取消</button><button value="ok" class="play">确定</button></div></form></dialog>
+<input type="file" id="audioFile" accept="audio/*,.wav,.mp3,.m4a,.ogg,.webm" hidden><input type="file" id="projectFile" accept=".json,application/json" hidden>
+<script src="pitch-detector.js?v=5"></script><script src="bow-samples.js?v=11"></script><script src="key-samples.js?v=2"></script><script src="audio.js?v=16"></script><script src="takes.js?v=5"></script><script src="studio.js?v=15"></script>
+</body></html>
